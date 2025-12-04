@@ -4,3 +4,6 @@ There are two ways to use the scripts in this repo. One uses the Semantic Schola
 
 
 The other way it to use the Semantic Scholar API to search for paper data, including abstract, title, year, citations, publication date, and fields of study, from a given URL.
+
+
+git remote add origin https://github.com/sidobagga/mats_papers.git

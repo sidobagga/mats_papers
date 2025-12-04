@@ -174,22 +174,10 @@ def process_authors_csv(
     
     df_out = pd.DataFrame(rows)
     
-    # Sort by publication date (most recent first)
-    df_out = df_out.sort_values('publication_date', ascending=False)
     
     # Save to CSV
     df_out.to_csv(output_file, index=False)
     print(f"\nSaved to {output_file}")
-    
-    # Print summary stats
-    print(f"\nBreakdown by month:")
-    df_out['month'] = pd.to_datetime(df_out['publication_date']).dt.to_period('M')
-    print(df_out['month'].value_counts().sort_index())
-    
-    print(f"\nTop cited papers:")
-    top_cited = df_out.nlargest(5, 'citation_count')[['title', 'all_authors', 'citation_count']]
-    for _, row in top_cited.iterrows():
-        print(f"  [{row['citation_count']}] {row['title'][:60]}...")
 
 # Usage
 if __name__ == "__main__":
